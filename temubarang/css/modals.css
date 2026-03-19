@@ -1,0 +1,313 @@
+/* ═══════════════════════════════════════
+   TEMUBARANG UNSIL – Modals & Overlays
+═══════════════════════════════════════ */
+
+/* ── MODAL BASE ── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: fadeIn 0.2s ease;
+}
+.modal {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  width: 100%;
+  max-width: 540px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: var(--shadow);
+  animation: slideUp 0.25s ease;
+}
+.modal-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  background: var(--surface);
+  z-index: 1;
+}
+.modal-title {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+}
+.modal-close {
+  margin-left: auto;
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: var(--surface2);
+  color: var(--text2);
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  transition: all 0.15s;
+}
+.modal-close:hover {
+  background: var(--surface3);
+  color: var(--text);
+}
+.modal-body {
+  padding: 20px;
+}
+.modal-footer {
+  padding: 16px 20px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+/* ── POST MODAL SPECIFIC ── */
+.modal-type-select {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.type-btn {
+  flex: 1;
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--border);
+  background: none;
+  color: var(--text2);
+  cursor: pointer;
+  font-family: "DM Sans", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.15s;
+  text-align: center;
+}
+.type-btn:hover {
+  border-color: var(--border2);
+  color: var(--text);
+}
+.type-btn.lost.active {
+  border-color: var(--lost);
+  background: var(--lost-bg);
+  color: var(--lost);
+}
+.type-btn.found.active {
+  border-color: var(--found);
+  background: var(--found-bg);
+  color: var(--found);
+}
+
+.img-upload {
+  border: 2px dashed var(--border);
+  border-radius: var(--radius-sm);
+  padding: 32px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.15s;
+  color: var(--text3);
+  font-size: 14px;
+}
+.img-upload:hover {
+  border-color: var(--accent);
+  color: var(--text2);
+  background: var(--accent-glow);
+}
+.img-upload-icon {
+  font-size: 32px;
+  margin-bottom: 8px;
+}
+
+/* ── COMMENT SECTION ── */
+.comment-section {
+  padding: 0 20px 20px;
+}
+.comment-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text2);
+  margin-bottom: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+.comment {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 14px;
+  animation: fadeIn 0.2s ease;
+}
+.comment-body {
+  flex: 1;
+}
+.comment-author-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+.comment-author {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+.comment-time {
+  font-size: 12px;
+  color: var(--text3);
+}
+.comment-text {
+  font-size: 14px;
+  color: var(--text2);
+  line-height: 1.5;
+}
+.comment-update-badge {
+  font-size: 11px;
+  background: var(--lost-bg);
+  color: var(--lost);
+  padding: 2px 8px;
+  border-radius: 50px;
+  border: 1px solid var(--lost-border);
+}
+
+.comment-input-area {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 14px 20px;
+  border-top: 1px solid var(--border);
+  background: rgba(10, 10, 11, 0.8);
+  backdrop-filter: blur(8px);
+}
+.comment-textarea {
+  flex: 1;
+  min-height: 40px;
+  max-height: 120px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 10px 16px;
+  color: var(--text);
+  font-family: "DM Sans", sans-serif;
+  font-size: 14px;
+  resize: none;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.comment-textarea:focus {
+  border-color: var(--accent);
+}
+.comment-textarea::placeholder {
+  color: var(--text3);
+}
+.btn-send {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.15s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  margin-top: 2px;
+}
+.btn-send:hover {
+  background: var(--accent-light);
+}
+
+/* ── COUNTDOWN MODAL ── */
+.countdown-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(8px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.2s ease;
+}
+.countdown-circle {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: var(--found-bg);
+  border: 3px solid var(--found);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+.countdown-num {
+  font-size: 48px;
+  font-weight: 800;
+  color: var(--found);
+  line-height: 1;
+}
+.countdown-label {
+  font-size: 12px;
+  color: var(--text3);
+}
+.countdown-text {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+.countdown-sub {
+  font-size: 14px;
+  color: var(--text2);
+  margin-bottom: 32px;
+  text-align: center;
+  max-width: 300px;
+}
+.btn-cancel-countdown {
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--text2);
+  padding: 10px 24px;
+  border-radius: 50px;
+  font-family: "DM Sans", sans-serif;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.btn-cancel-countdown:hover {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+/* ── MOBILE MODAL ── */
+@media (max-width: 768px) {
+  .modal {
+    border-radius: 20px 20px 0 0;
+    max-height: 95vh;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    max-width: 100%;
+  }
+  .modal-overlay {
+    align-items: flex-end;
+    padding: 0;
+  }
+  .comment-input-area {
+    padding: 12px 16px;
+  }
+}
